@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Ungarian Markov chains on primitive geometric lattices"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+abstract: >-
+  Defant and Li conjectured in 2023 that the expected number of steps that the Ungarian Markov chain needs from the
+  top to the bottom of a primitive geometric lattice tends to 1 when the lattice grows. This repository has a paper
+  that proves the conjecture with the bound 1 + (N/p)(1-p)^((N+1)/2) for lattices with N atoms, and two programs that
+  check it on small matroids. The main step is that in a simple connected matroid with N points every point is avoided
+  by at least (N+1)/2 hyperplanes. Not peer reviewed. The programs are under the MIT License. The paper and the text are
+  under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+keywords:
+  - Ungarian Markov chain
+  - geometric lattice
+  - matroid
+  - hyperplane
+  - absorption time

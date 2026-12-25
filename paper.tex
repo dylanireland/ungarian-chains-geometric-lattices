@@ -1,0 +1,507 @@
+% Ungarian Markov chains on primitive geometric lattices. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Ungarian Markov chains on primitive geometric lattices}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{0.15in}
+\setlength{\evensidemargin}{0.15in}
+\setlength{\emergencystretch}{1em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+\numberwithin{equation}{section}
+
+\newcommand{\EE}{\mathcal E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\cov}{\operatorname{cov}}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title{Ungarian Markov chains on primitive geometric lattices}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{60J10, 05B35, 06C10}
+\keywords{Ungarian Markov chain, geometric lattice, connected matroid, hyperplane, cocircuit, absorption time}
+
+\begin{document}
+
+\begin{abstract}
+The Ungarian Markov chain of a finite lattice $L$ moves from $x$ to the meet of $x$ and a random set of elements covered by
+$x$, where each of them is taken with probability $p$, independently of the others. Let $\mathcal E(L)$ be the expected
+number of steps from the top to the bottom. Defant and Li introduced this chain in 2023 and conjectured that $\mathcal
+E(L_n)=1+o(1)$ for every sequence of primitive geometric lattices with $|L_n|\to\infty$. Here a geometric lattice is
+primitive if it is not a product of smaller ones. We prove the conjecture in the explicit form $1\le\mathcal
+E(L)\le1+\frac Np(1-p)^{(N+1)/2}$, where $N$ is the number of atoms. For the lattice of subspaces of $\mathbb F_2^r$ and
+$r\to\infty$ the difference $\mathcal E(L)-1$ is asymptotically equal to the second term of the upper bound. The proof rests on
+a statement about matroids: in a simple connected matroid with $N$ points every point is avoided by at least $(N+1)/2$
+hyperplanes. We prove it by induction. One case uses parallel connections, the other one the double counting by which
+Basterfield, Kelly and Conway showed that $N$ points determine at least $N$ hyperplanes.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The chain}
+
+Let $L$ be a finite lattice with least element $\hat0$ and greatest element $\hat1$, and let $p\in(0,1]$. For $x\in L$ let
+$\cov(x)$ be the set of the elements that are covered by $x$. The \emph{Ungarian Markov chain} of $L$, introduced by Defant
+and Li \cite{DL}, moves from $x$ to the meet of $\{x\}\cup T$, where $T$ is a random subset of $\cov(x)$ that contains each
+element of $\cov(x)$ with probability $p$, independently of the others. The only absorbing state is $\hat0$. Let $\EE(L)$ be
+the expected number of steps from $\hat1$ to $\hat0$. It depends on $p$. The name refers to Ungar \cite{Ungar}, who used such
+moves on permutations to show that $2n$ points in the plane that do not lie on one line determine at least $2n$ directions.
+There $L$ is the weak order on a symmetric group.
+
+Defant and Li estimated $\EE(L)$ for several families of lattices, among them the weak order on the symmetric group $S_n$ and
+the Tamari lattices. Shen \cite{Shen} proved their conjecture that $\EE(L)$ grows linearly in $n$ for the weak order on $S_n$.
+At the end of their paper Defant and Li turn to geometric lattices, where they expect a different behavior.
+
+\subsection{The conjecture}
+
+A \emph{geometric lattice} is a lattice that is isomorphic to the lattice of flats of a matroid. The matroid can be chosen to
+be simple, and then its points correspond to the atoms of the lattice. The meet of flats is their intersection. A geometric
+lattice is \emph{primitive} if it cannot be written as a product of smaller geometric lattices. This is the case if and only if
+the matroid is connected \cite[Section 9.4]{DL}.
+
+\begin{conjecture}[Defant and Li {\cite[Conjecture 9.3]{DL}}]\label{conj:DL}
+Let $p\in(0,1]$ be fixed, and let $L_1,L_2,\dots$ be primitive geometric lattices such that $|L_n|\to\infty$ as $n\to\infty$.
+Then $\EE(L_n)=1+o(1)$.
+\end{conjecture}
+
+So a large primitive geometric lattice should be crossed in a single step with high probability. We know of no earlier result
+on this conjecture.
+
+\subsection{The result}
+
+\begin{theorem}\label{thm:main}
+Let $L$ be a primitive geometric lattice with $N\ge1$ atoms, and let $p\in(0,1]$. Then
+\begin{equation}\label{eq:main}
+  1\le\EE(L)\le1+\frac Np\,(1-p)^{(N+1)/2}.
+\end{equation}
+If $L$ is the lattice of subspaces of $\FF_2^r$ with $r\ge1$, so that $N=2^r-1$, then moreover
+\begin{equation}\label{eq:sharp}
+  \EE(L)\ge1+\frac Np\,(1-p)^{(N+1)/2}\Bigl(1-(N-1)(1-p)^{(N+1)/4}\Bigr).
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{cor:main}
+Conjecture~\ref{conj:DL} is true.
+\end{corollary}
+
+\begin{proof}
+Let $N_n$ be the number of atoms of $L_n$. Every element of $L_n$ is the join of the atoms below it, so $|L_n|\le2^{N_n}$, and
+$|L_n|\to\infty$ implies $N_n\to\infty$. Hence the upper bound in \eqref{eq:main} tends to $1$.
+\end{proof}
+
+For fixed $p<1$ the last factor in \eqref{eq:sharp} tends to $1$ as $r\to\infty$. So for these lattices $\EE(L)-1$ is
+asymptotically equal to $\frac Np(1-p)^{(N+1)/2}$, and in this sense the upper bound in \eqref{eq:main} is best possible.
+Table~\ref{tab:values} shows some values for $p=\frac12$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{ccccc}
+\toprule
+$r$ & $N$ & $\EE(L)$ & upper bound in \eqref{eq:main} & quotient\\
+\midrule
+$2$ & $3$ & $2$ & $2.5$ & $0.667$\\
+$3$ & $7$ & $1.5590551$ & $1.875$ & $0.639$\\
+$4$ & $15$ & $1.0935205$ & $1.1171875$ & $0.798$\\
+$5$ & $31$ & $1.0009154$ & $1.0009460$ & $0.968$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The lattice of subspaces of $\FF_2^r$ for $p=\frac12$, rounded. The last column is the quotient of $\EE(L)-1$ and
+$\frac Np(1-p)^{(N+1)/2}$.}
+\label{tab:values}
+\end{table}
+
+For $N=1$ the lattice has two elements, and the upper bound in \eqref{eq:main} is equal to $\EE(L)=1/p$. In the theorem $p$ may
+depend on the lattice, and it may tend to $0$. If $N\ge9$ and $p\ge4(\log N)/N$, then
+\[
+  \frac Np(1-p)^{(N+1)/2}\le\frac Np\,e^{-pN/2}\le\frac1{4\log N},
+\]
+because the term in the middle decreases in $p$ and has the value on the right for $p=4(\log N)/N$.
+
+The word primitive cannot be omitted in the conjecture. The chain of a product consists of independent chains that run at the
+same time (Section~\ref{sec:products}). If one factor stays fixed and $p<1$, then $\EE$ does not tend to $1$, and for the lattice
+of all subsets of an $n$-element set it even tends to infinity.
+
+\subsection{Hyperplanes that avoid a point}
+
+After one step a point $e$ is still in the state of the chain exactly if none of the hyperplanes that avoid $e$ was chosen. So
+we need a lower bound for the number of these hyperplanes. This is the main part of the proof.
+
+\begin{proposition}\label{prop:avoid}
+Let $M$ be a simple connected matroid with $N\ge1$ points, and let $e$ be one of them. Then at least $(N+1)/2$ hyperplanes of
+$M$ do not contain $e$.
+\end{proposition}
+
+The number of all hyperplanes of a simple matroid of rank at least $2$ is at least $N$. Motzkin \cite{Motzkin} proved this for
+points in real projective spaces, Basterfield and Kelly \cite{BK} and Greene \cite{Greene} proved it in general, and Dowling
+and Wilson \cite{DW} extended it to flats of other ranks. For the history see \cite[Section 1]{HW}.
+
+In rank $3$ something better than Proposition~\ref{prop:avoid} is known. Here the hyperplanes are the lines of a finite linear
+space, and the matroid is connected unless all points but one lie on a line. Erd\H{o}s, Fowler, S\'os and Wilson \cite{EFSW}
+noted that then every point is avoided by at least $\lfloor N-\sqrt N\rfloor$ lines, with equality only for projective planes,
+and Metsch \cite{Metsch} gave a short proof. For $N\ge11$ this is more than what the proposition gives.
+
+For matroids of arbitrary rank Oxley and Wang \cite[Lemma~13]{OW} proved that every element of a connected matroid $M$ lies in at
+least $r^*(M)$ circuits, where $r^*(M)$ is the rank of the dual matroid. Applied to the dual of a connected matroid of rank $r$, this
+says that at least $r$ hyperplanes avoid a given point. If $N\ge2r$, then Proposition~\ref{prop:avoid} gives more. It does not
+follow from this bound, because $N$ can be much larger than $r$, and for the same reason the bound $r$ would not be enough in the
+proof of Theorem~\ref{thm:main}. Zaslavsky \cite{Zaslavsky} gave lower bounds for the numbers of flats of a geometric lattice that
+contain, or do not contain, a given point. We could open only the abstract of that paper.
+
+The proof is an induction on $N$. If the contraction $M/x$ is not connected for some point $x\ne e$, then $M$ is a parallel
+connection of two smaller matroids, and we count hyperplanes in the two parts. If $M/x$ is connected for all $x\ne e$, then we use
+the double counting by which Basterfield and Kelly proved their theorem. They wrote that they owe its simple form to J. Conway,
+see \cite{Ivanov}.
+
+Section~\ref{sec:avoid} contains the proof of the proposition, examples of equality, and a remark on a weaker bound that follows
+from a theorem of Lehman and is also sufficient for the conjecture. In Section~\ref{sec:chain} we prove
+Theorem~\ref{thm:main}, and in Section~\ref{sec:products} we look at products. Section~\ref{sec:programs} describes two programs
+that check the statements for small matroids. The proofs do not use them.
+
+\section{Hyperplanes that avoid a point}\label{sec:avoid}
+
+\subsection{Notation}
+
+For matroids we use the terms of \cite{Oxley}. Let $M$ be a matroid on a finite set $E$, whose elements we call points, with rank
+function $\rk$. It is simple if any one or two points are independent. A hyperplane is a flat of rank
+$\rk(E)-1$. The matroid is connected if there is no partition of $E$ into two nonempty sets $X$ and $Y$ with $\rk(X)+\rk(Y)=\rk(E)$. We
+write $X\cup x$ and $X-x$ for $X\cup\{x\}$ and $X\setminus\{x\}$, and $h_M(e)$ for the number of hyperplanes of $M$ that do not
+contain the point $e$. We need the following facts.
+\begin{enumerate}
+\item[(F1)] If $M$ is connected and $x\ne y$ are points of $M$, then some hyperplane contains neither $x$ nor $y$. Indeed, the
+dual of $M$ is also connected, so $x$ and $y$ lie in a common cocircuit \cite[Sections 4.1 and 4.2]{Oxley}, and hyperplanes are
+the complements of cocircuits.
+\item[(F2)] If $X\cap Y=\{x\}$ and $\rk(\{x\})=1$, then $\rk(X\cup Y)\le \rk(X)+\rk(Y)-1$. This is the submodular inequality.
+\item[(F3)] For $A\subseteq E$ the flats of the restriction $M|A$ are the sets $F\cap A$, where $F$ is a flat of $M$.
+\end{enumerate}
+
+\subsection{The induction}
+
+\begin{proof}[Proof of Proposition~\ref{prop:avoid}]
+We use induction on $N$. If $N=1$, then the empty set is the only hyperplane, and $h_M(e)=1$. There is no simple connected
+matroid with two points. Let $N\ge3$, and suppose that the proposition is true for all matroids with fewer points. Let $r=\rk(E)$.
+We have $r\ge2$, and if $r=2$, then the hyperplanes are the single points, and $h_M(e)=N-1\ge(N+1)/2$. So let $r\ge3$.
+
+For a point $x$ the contraction $M/x$ is the matroid on $E-x$ in which a set $X$ has the rank $\rk(X\cup x)-1$. Its flats are the
+sets $F-x$, where $F$ is a flat of $M$ that contains $x$.
+
+\medskip
+\emph{Case 1: There is a point $x\ne e$ such that $M/x$ is not connected.} Then $E-x$ is the disjoint union of two nonempty sets
+$E_1$ and $E_2$ whose ranks in $M/x$ add up to $r-1$. Let $e\in E_1$. For $A=E_1\cup x$ and $B=E_2\cup x$ we have $A\cup B=E$ and
+$A\cap B=\{x\}$, and
+\begin{equation}\label{eq:ranks}
+  \rk(A)+\rk(B)=r+1 .
+\end{equation}
+
+The matroids $M|A$ and $M|B$ are connected. To see this for $M|A$, suppose that $A$ is the disjoint union of two nonempty sets
+$X$ and $Y$ with $x\in X$ and $\rk(X)+\rk(Y)=\rk(A)$. Then $\rk(X\cup B)\le \rk(X)+\rk(B)-1$ by (F2), and with \eqref{eq:ranks} we get
+\[
+  \rk(X\cup B)+\rk(Y)\le \rk(A)+\rk(B)-1=r .
+\]
+Since $X\cup B$ and $Y$ form a partition of $E$, the matroid $M$ is not connected, a contradiction. The proof for $M|B$ is the
+same.
+
+So $M|A$ and $M|B$ are simple and connected, and each of them has at least two points. As there is no such matroid with exactly
+two points, we have $|A|\ge3$ and $|B|\ge3$. Since $|A|+|B|=N+1$, both are smaller than $N$, and we can use the induction
+hypothesis for them.
+
+Next we find hyperplanes of $M$ that do not contain $e$. Let $H'$ be a hyperplane of $M|A$ with $e\notin H'$. We claim:
+\begin{enumerate}
+\item[(a)] If $x\in H'$, then $H'\cup B$ is a hyperplane of $M$.
+\item[(b)] If $x\notin H'$, then $H'\cup H''$ is a hyperplane of $M$ for every hyperplane $H''$ of $M|B$ with $x\notin H''$.
+\end{enumerate}
+Let $F$ be the closure in $M$ of the set in question. By \eqref{eq:ranks} we have $\rk(F)\le r-1$ in both cases: in (a) because
+of $\rk(H'\cup B)\le \rk(H')+\rk(B)-1$, and in (b) because of $\rk(H'\cup H'')\le \rk(H')+\rk(H'')$. By (F3) the set $F\cap A$ is a flat of
+$M|A$. It contains $H'$, so it is $H'$ or $A$.
+
+In (a) we have $B\subseteq F$. If $F\cap A=A$, then $F=E$, which is impossible. So $F\cap A=H'$ and $F=H'\cup B$. If we add a point of
+$A\setminus H'$ to $F$, the closure contains $A$ and $B$. So $\rk(F)\ge r-1$, and $F$ is a hyperplane.
+
+In (b) the set $F\cap B$ is $H''$ or $B$. If $x\in F$, then $F\cap A=A$ and $F\cap B=B$, and again $F=E$, which is impossible. So
+$x\notin F$, and hence $F\cap A=H'$, $F\cap B=H''$ and $F=H'\cup H''$. If we add $x$ to $F$, the closure contains $A$ and $B$. So again
+$\rk(F)=r-1$. This proves the claim.
+
+We get $H'$ and $H''$ back from the hyperplane $F$ as $F\cap A$ and $F\cap B$. So the hyperplanes in (a) and (b) are all different, and
+none of them contains $e$. Let $a$ be the number of hyperplanes of $M|A$ that contain $x$ and not $e$, and let $b$ be the number of
+those that contain neither $x$ nor $e$. Then $a+b=h_{M|A}(e)$, and $b\ge1$ by (F1). With the induction hypothesis we obtain
+\begin{align*}
+  h_M(e)&\ge a+b\,h_{M|B}(x)=h_{M|A}(e)+b\,\bigl(h_{M|B}(x)-1\bigr)\\
+  &\ge\frac{|A|+1}2+\frac{|B|+1}2-1=\frac{|A|+|B|}2=\frac{N+1}2 .
+\end{align*}
+
+\medskip
+\emph{Case 2: $M/x$ is connected for every point $x\ne e$.} For $x\ne e$ let $d(x)$ be the number of hyperplanes of $M$ that contain $x$
+and not $e$, and let $l(x)$ be the number of lines of $M$ through $x$, that is, of flats of rank $2$ that contain $x$. The matroid $M/x$
+has no loops, because $M$ is simple, and two of its points are parallel exactly if they lie on a line of $M$ through $x$. Let $M_x$ be
+the simple matroid that we get from $M/x$ by keeping one point of each parallel class. It is connected like $M/x$. Its points
+correspond to the lines of $M$ through $x$, and its hyperplanes to the hyperplanes of $M$ that contain $x$. Such a hyperplane contains
+$e$ if and only if it contains the line through $x$ and $e$. So $d(x)$ is the number of hyperplanes of $M_x$ that avoid the point which
+corresponds to this line. Since $l(x)\le N-1$, the induction hypothesis gives $2d(x)\ge l(x)+1$.
+
+Let $H$ be a hyperplane of $M$ with $x\notin H$. A line through $x$ contains at most one point of $H$, since otherwise it would be
+contained in $H$. So $l(x)\ge|H|$, and we have shown
+\begin{equation}\label{eq:local}
+  2d(x)\ge|H|+1\qquad\text{for all points $x\ne e$ and all hyperplanes $H$ with $x\notin H$.}
+\end{equation}
+
+Now let $V=E-e$ and $m=|V|=N-1$. Let $\HH$ be the set of the $h=h_M(e)$ hyperplanes that do not contain $e$, and let $I$ be the set of
+all pairs $(x,H)$ with $x\in V$, $H\in\HH$ and $x\notin H$. A point $x\in V$ belongs to $h-d(x)$ pairs in $I$, and this number is positive
+by (F1). A hyperplane $H\in\HH$ is a subset of $V$ and belongs to $m-|H|$ pairs in $I$. This number is also positive, because
+$H=E-e$ would imply $\rk(E-e)+\rk(\{e\})=r$, and $M$ is connected.
+
+Suppose that $h<(N+1)/2$. Then $2h\le N=m+1$, and \eqref{eq:local} gives for every pair $(x,H)\in I$
+\[
+  2\bigl(m\,d(x)-h\,|H|\bigr)\ge m\,(|H|+1)-(m+1)\,|H|=m-|H|>0 .
+\]
+Hence $h\,(m-|H|)>m\,(h-d(x))$, and
+\[
+  1=\sum_{H\in\HH}\frac1h=\sum_{(x,H)\in I}\frac1{h\,(m-|H|)}<\sum_{(x,H)\in I}\frac1{m\,(h-d(x))}=\sum_{x\in V}\frac1m=1 .
+\]
+This is a contradiction. Hence $h\ge(N+1)/2$.
+\end{proof}
+
+\subsection{Equality}\label{sec:equality}
+
+We call a pair $(M,e)$ of a simple connected matroid $M$ with $N$ points and a point $e$ of $M$ \emph{extremal} if
+$h_M(e)=(N+1)/2$. There are many such pairs.
+
+First, let $M$ be the binary projective geometry whose points are the $N=2^r-1$ nonzero vectors of $\FF_2^r$, where $r\ge1$. Its
+hyperplanes are the kernels of the $2^r-1$ nonzero linear forms, without the zero vector. A point $e$ is avoided by the kernels of the
+$2^{r-1}=(N+1)/2$ forms that have the value $1$ at $e$. So $(M,e)$ is extremal for every $e$. This includes the matroid with one
+point and the line with three points.
+
+Second, new extremal pairs arise from old ones. Let $(M_1,x)$ and $(M_2,z)$ be extremal pairs on disjoint sets $E_1$ and $E_2$. Add a
+new point $e$ to the direct sum of $M_1$ and $M_2$, in such a way that $\{e,x,z\}$ becomes a line. The result $M$ has
+$N=|E_1|+|E_2|+1$ points. It is a three point line $\{e,x,z\}$ to which $M_1$ is attached at $x$ and $M_2$ at $z$ by parallel
+connections \cite[Section 7.1]{Oxley}. If the two matroids are given by vectors over $\FF_2$, then $e$ is the vector $x+z$.
+
+\begin{lemma}\label{lem:chain}
+The pair $(M,e)$ is extremal.
+\end{lemma}
+
+\begin{proof}
+The matroid $M$ is connected, since $M_1$ and $M_2$ are connected and the circuit $\{e,x,z\}$ meets both. A hyperplane of $M$
+without $e$ is a hyperplane of the direct sum. So it is $H_1\cup E_2$ or $E_1\cup H_2$, where $H_i$ is a hyperplane of $M_i$.
+Consider $H_1\cup E_2$, which contains $z$. If it contains $x$ too, then its closure in $M$ contains $e$, and it is not a flat of
+$M$. If it does not contain $x$, then its closure in $M$ does not contain $e$, because otherwise it would contain the whole line
+$\{e,x,z\}$, while $H_1\cup E_2$ is a flat of the direct sum. So it is a hyperplane of $M$. In the same way $E_1\cup H_2$ is a
+hyperplane of $M$ exactly if $z\notin H_2$. Hence
+\[
+  h_M(e)=h_{M_1}(x)+h_{M_2}(z)=\frac{|E_1|+1}2+\frac{|E_2|+1}2=\frac{N+1}2 . \qedhere
+\]
+\end{proof}
+
+The smallest example that is not a projective geometry has five points. It is the cycle matroid of the graph with four vertices
+and five edges, that is, of two triangles with a common edge, and $e$ is one of the four other edges. By repeating the construction we
+find extremal pairs for every odd $N$. For the lattice $L$ of flats of such a matroid, the point $e$ is still there after the first
+step with probability $(1-p)^{(N+1)/2}$. So $\EE(L)\ge1+(1-p)^{(N+1)/2}$, and for every odd $N$ the second term of the upper bound in
+\eqref{eq:main} is sharp up to a factor of at most $N/p$.
+
+\subsection{A weaker bound from the literature}
+
+Conjecture~\ref{conj:DL} can also be deduced from two published theorems.
+
+\begin{remark}\label{rem:lehman}
+Let $M$ be a simple connected matroid with $N\ge3$ points, let $e$ be one of them, and let $h=h_M(e)$. Lehman \cite{Lehman} proved that a
+connected matroid is determined by its circuits through $e$. More precisely \cite[Section 4.3]{Oxley}, \cite[Theorem 2]{MPV}, every
+circuit that does not contain $e$ has the form
+\[
+  (C_1\cup C_2)\setminus\bigcap\,\{C:\text{$C$ is a circuit with $e\in C\subseteq C_1\cup C_2$}\}
+\]
+for two different circuits $C_1$ and $C_2$ that contain $e$. We apply this to the dual matroid. Its circuits are the complements of the
+hyperplanes of $M$, and so every hyperplane that contains $e$ is determined by two hyperplanes that do not contain $e$. Hence $M$ has at
+most $h+\binom h2=h(h+1)/2$ hyperplanes. On the other hand it has at least $N$ hyperplanes \cite{BK,Greene}. So $h(h+1)/2\ge N$, and
+$h\ge\sqrt{2N}-\frac12$. For large $N$ this is much weaker than Proposition~\ref{prop:avoid}, but if we use it in the next section, we
+get $\EE(L)\le1+\frac Np(1-p)^{\sqrt{2N}-1/2}$, and this is enough for Corollary~\ref{cor:main}.
+\end{remark}
+
+\section{The chain}\label{sec:chain}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We may assume that $L$ is the lattice of flats of a simple connected matroid $M$ on a set $E$ with $N$ points. If $F$ is a flat, then
+the flats of $M$ that are contained in $F$ are the flats of $M|F$. So the elements covered by $F$ are the hyperplanes of $M|F$, and
+the chain moves from $F$ to the set of all points of $F$ that lie in all chosen hyperplanes of $M|F$. Let $F_0=E,F_1,F_2,\dots$ be the
+states of the chain. Then $F_0\supseteq F_1\supseteq F_2\supseteq\cdots$. Let $\tau$ be the first time $t$ with $F_t=\emptyset$, so that
+$\EE(L)$ is the expected value of $\tau$. Since $E$ is not empty, we have $\tau\ge1$ and $\EE(L)\ge1$.
+
+Let $e$ be a point. We have $e\in F_1$ if and only if none of the $h_M(e)$ hyperplanes that do not contain $e$ was chosen in the first
+step. By Proposition~\ref{prop:avoid},
+\[
+  \PP(e\in F_1)=(1-p)^{h_M(e)}\le(1-p)^{(N+1)/2} .
+\]
+Now let $t\ge1$, and let $F$ be a flat that contains $e$. There is a basis $J$ of $M|F$ with $e\in J$, and the closure of $J-e$ is a
+hyperplane of $M|F$ that does not contain $e$. If $F_t=F$, then $e\in F_{t+1}$ only if this hyperplane is not chosen in the next step. So
+$\PP(e\in F_{t+1}\mid F_t=F)\le1-p$. By induction on $t$ we get
+\begin{equation}\label{eq:survive}
+  \PP(e\in F_t)\le(1-p)^{(N+1)/2+t-1}\qquad(t\ge1) .
+\end{equation}
+
+If $p=1$, this shows that no point is left after the first step. So $\EE(L)=1$, and \eqref{eq:main} holds. Let $p<1$. We have $\tau>t$
+if and only if some point is in $F_t$. Summing \eqref{eq:survive} over the $N$ points we find
+\[
+  \EE(L)=\sum_{t\ge0}\PP(\tau>t)\le1+\sum_{t\ge1}N\,(1-p)^{(N+1)/2+t-1}=1+\frac Np\,(1-p)^{(N+1)/2} .
+\]
+
+It remains to prove \eqref{eq:sharp}. Let $M$ be the binary projective geometry with $N=2^r-1$ points. The case $p=1$ is trivial, so let
+$p<1$. If $F_1=\{e\}$ for a point $e$, then the chain stays at $\{e\}$ in every further step with probability $1-p$. Hence
+\[
+  \EE(L)-1=\sum_{t\ge1}\PP(\tau>t)\ge\sum_{e\in E}\sum_{t\ge1}\PP(F_1=\{e\})\,(1-p)^{t-1}=\frac1p\sum_{e\in E}\PP(F_1=\{e\}) .
+\]
+We have seen in Section~\ref{sec:equality} that $e$ is avoided by $(N+1)/2$ hyperplanes. Let $f\ne e$ be another point. There are
+$2^{r-2}-1$ hyperplanes that contain $e$ and $f$. So $N-(2^{r-2}-1)=3\cdot2^{r-2}=3(N+1)/4$ hyperplanes avoid at least one of the two
+points, and $\PP(e,f\in F_1)=(1-p)^{3(N+1)/4}$. Therefore
+\[
+  \PP(F_1=\{e\})\ge\PP(e\in F_1)-\sum_{f\ne e}\PP(e,f\in F_1)=(1-p)^{(N+1)/2}-(N-1)(1-p)^{3(N+1)/4},
+\]
+and summing over the $N$ points $e$ gives \eqref{eq:sharp}.
+\end{proof}
+
+\section{Products}\label{sec:products}
+
+Let $L$ be the product of the geometric lattices $L_1,\dots,L_k$, each with at least two elements. Every geometric lattice with more
+than one element is such a product with primitive factors. They belong to the connected components of its matroid. An element of $L$
+covers exactly the elements that we get if we replace one of its coordinates by an element that is covered by this coordinate. So a
+random subset of the covered elements consists of independent random subsets for the $k$ coordinates, and the meet is formed in every
+coordinate separately. This means that the Ungarian Markov chain of $L$ consists of $k$ independent chains, those of $L_1,\dots,L_k$,
+which run at the same time, and its absorption time is the maximum of their absorption times $\tau_1,\dots,\tau_k$. For $t\ge1$ we have
+$\PP(\max_i\tau_i>t)\le\sum_i\PP(\tau_i>t)$. Hence
+\begin{equation}\label{eq:product}
+  \max_i\,\EE(L_i)\;\le\;\EE(L)\;\le\;1+\sum_{i=1}^k\bigl(\EE(L_i)-1\bigr) .
+\end{equation}
+
+Let $p<1$. A factor with at least two elements satisfies $\EE(L_i)>1$, because with positive probability the first step does not choose
+anything. So $\EE$ stays away from $1$ if one factor is fixed and the others grow. The simplest case is the factor with two elements,
+which belongs to a coloop of the matroid and has $\EE=1/p$. The lattice of all subsets of a set with $n$ elements is the product of
+$n$ such factors. Its absorption time is the maximum of $n$ independent geometric random variables with mean $1/p$, and $\EE$
+grows like $\log n/\log\frac1{1-p}$. This is why Conjecture~\ref{conj:DL} is restricted to primitive lattices.
+
+For products of primitive lattices with $N_1,\dots,N_k$ atoms, Theorem~\ref{thm:main} and \eqref{eq:product} give
+\[
+  \EE(L)\le1+\frac1p\sum_{i=1}^kN_i\,(1-p)^{(N_i+1)/2} .
+\]
+So the conclusion of the conjecture is still true if the number of factors is bounded and every factor grows.
+
+\section{Programs}\label{sec:programs}
+
+Two programs accompany this paper as ancillary files. They are written in Python, need no other packages and run for less than a
+minute each. They share no code, and all tests use exact arithmetic.
+
+The program \file{verify.py} makes a list of all simple matroids with at most $7$ points by adding one point after the other. For
+each of the $97$ connected ones with at least $3$ points, and for each of their points, it checks Proposition~\ref{prop:avoid}, the
+counting in both cases of its proof, and what Remark~\ref{rem:lehman} says about the hyperplanes. For
+$p=\frac15,\frac12,\frac45$ it computes $\EE(L)$ from the definition of the chain and compares it with \eqref{eq:main}. It also checks
+Proposition~\ref{prop:avoid} for the $53830$ matroids that arise from those with $7$ points by adding one more point, among them
+all simple matroids with $8$ points, and Theorem~\ref{thm:main} for the subspaces of $\FF_2^r$ with $2\le r\le5$.
+
+The program \file{second\_check.py} works with vectors and graphs and finds the hyperplanes from linear forms and cuts. It checks
+Proposition~\ref{prop:avoid} for all simple matroids of rank at most $4$ that are given by vectors over $\FF_2$, for those of rank at
+most $3$ over $\FF_3$, for the cycle matroids of all simple graphs with at most $6$ vertices, and for random larger examples. It
+checks $400$ extremal pairs from Section~\ref{sec:equality} with up to $31$ points, and Section~\ref{sec:products} for some
+products. It computes $\EE(L)$ in a different way, as the sum of the expected times that the chain spends in the flats, and for the
+subspaces of $\FF_2^r$ with $r\le7$ by a recursion over the dimension.
+
+\section{Questions}\label{sec:questions}
+
+\begin{question}
+Are the extremal pairs of Section~\ref{sec:equality} the only ones? In other words, does every pair $(M,e)$ with $h_M(e)=(N+1)/2$
+arise from binary projective geometries by the construction of Lemma~\ref{lem:chain}? The programs confirm this for all matroids
+with at most $7$ points and for all vectors and graphs in the complete lists of the second program.
+\end{question}
+
+\begin{question}
+What is the least number of hyperplanes that avoid a point in a simple connected matroid with $N$ points and rank $r$? In the
+projective geometry of rank $r$ over a field with $q$ elements, which has $N=(q^r-1)/(q-1)$ points, every point is avoided by
+$q^{r-1}$ hyperplanes. Is this the least number for these $N$ and $r$? For $q=2$ this is Proposition~\ref{prop:avoid}, and for $r=3$
+it is the result of Erd\H{o}s, Fowler, S\'os and Wilson. For $N<2r-1$ the bound $r$ of Oxley and Wang is better than ours.
+\end{question}
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes
+full responsibility for the contents.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{BK}
+J. G. Basterfield and L. M. Kelly, A characterization of sets of $n$ points which determine $n$ hyperplanes, \emph{Proc. Cambridge
+Philos. Soc.} \textbf{64} (1968), 585-588. \href{https://doi.org/10.1017/S0305004100043243}{doi:10.1017/S0305004100043243}.
+
+\bibitem{DL}
+C. Defant and R. Li, Ungarian Markov chains, \emph{Electron. J. Probab.} \textbf{28} (2023), 1-39.
+\href{https://arxiv.org/abs/2301.08206}{arXiv:2301.08206}.
+
+\bibitem{DW}
+T. A. Dowling and R. M. Wilson, Whitney number inequalities for geometric lattices, \emph{Proc. Amer. Math. Soc.} \textbf{47} (1975),
+504-512. \href{https://doi.org/10.1090/S0002-9939-1975-0354422-3}{doi:10.1090/S0002-9939-1975-0354422-3}.
+
+\bibitem{EFSW}
+P. Erd\H{o}s, J. C. Fowler, V. T. S\'os, and R. M. Wilson, On 2-designs, \emph{J. Combin. Theory Ser. A} \textbf{38} (1985), 131-142.
+\href{https://doi.org/10.1016/0097-3165(85)90064-0}{doi:10.1016/0097-3165(85)90064-0}.
+
+\bibitem{Greene}
+C. Greene, A rank inequality for finite geometric lattices, \emph{J. Combinatorial Theory} \textbf{9} (1970), 357-364.
+\href{https://doi.org/10.1016/S0021-9800(70)80090-4}{doi:10.1016/S0021-9800(70)80090-4}.
+
+\bibitem{HW}
+J. Huh and B. Wang, Enumeration of points, lines, planes, etc., \emph{Acta Math.} \textbf{218} (2017), 297-317.
+\href{https://arxiv.org/abs/1609.05484}{arXiv:1609.05484}.
+
+\bibitem{Ivanov}
+N. V. Ivanov, The de Bruijn-Erd\H{o}s-Hanani theorem, preprint, 2017. \href{https://arxiv.org/abs/1705.08706}{arXiv:1705.08706}.
+
+\bibitem{Lehman}
+A. Lehman, A solution of the Shannon switching game, \emph{J. Soc. Indust. Appl. Math.} \textbf{12} (1964), 687-725.
+\href{https://doi.org/10.1137/0112059}{doi:10.1137/0112059}.
+
+\bibitem{MPV}
+J. Mart\'{\i}-Farr\'e, C. Padr\'o, and L. V\'azquez, On the diameter of matroid ports, \emph{Electron. J. Combin.} \textbf{15} (2008),
+N27. \href{https://doi.org/10.37236/902}{doi:10.37236/902}.
+
+\bibitem{Metsch}
+K. Metsch, How many lines must miss $d$ points in a linear space, \emph{J. Combin. Des.} \textbf{14} (2006), 441-450.
+\href{https://doi.org/10.1002/jcd.20116}{doi:10.1002/jcd.20116}.
+
+\bibitem{Motzkin}
+Th. Motzkin, The lines and planes connecting the points of a finite set, \emph{Trans. Amer. Math. Soc.} \textbf{70} (1951), 451-464.
+\href{https://doi.org/10.1090/S0002-9947-1951-0041447-9}{doi:10.1090/S0002-9947-1951-0041447-9}.
+
+\bibitem{Oxley}
+J. Oxley, \emph{Matroid Theory}, second edition, Oxford Graduate Texts in Mathematics \textbf{21}, Oxford University Press, Oxford,
+2011.
+
+\bibitem{OW}
+J. Oxley and S. Wang, Dependencies among dependencies in matroids, \emph{Electron. J. Combin.} \textbf{26(3)} (2019), P3.46.
+\href{https://doi.org/10.37236/8742}{doi:10.37236/8742}.
+
+\bibitem{Shen}
+E. Shen, Tighter bounds on the expected absorbing time of Ungarian Markov chains, preprint, 2024.
+\href{https://arxiv.org/abs/2405.11728}{arXiv:2405.11728}.
+
+\bibitem{Ungar}
+P. Ungar, $2N$ noncollinear points determine at least $2N$ directions, \emph{J. Combin. Theory Ser. A} \textbf{33} (1982), 343-347.
+\href{https://doi.org/10.1016/0097-3165(82)90045-0}{doi:10.1016/0097-3165(82)90045-0}.
+
+\bibitem{Zaslavsky}
+T. Zaslavsky, The slimmest arrangements of hyperplanes: II. Basepointed geometric lattices and Euclidean arrangements,
+\emph{Mathematika} \textbf{28} (1981), 169-190. \href{https://doi.org/10.1112/S0025579300010226}{doi:10.1112/S0025579300010226}.
+
+\end{thebibliography}
+
+\end{document}
