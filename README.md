@@ -71,7 +71,7 @@ miss it, for all matroids with at most 8 points, and tests the steps of the proo
     python3 second_check.py
 
 This takes about a quarter of a minute. It shares no code with the first program, works with vectors and graphs,
-and computes E in another way. Both programs run on GitHub after every change.
+and computes E in another way.
 
 The programs only cover small cases. That the statement holds for all matroids rests on the proof, which does not
 use them.
