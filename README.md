@@ -66,7 +66,7 @@ J. G. Basterfield, L. M. Kelly and J. Conway showed that N points always determi
 This needs Python 3.8 or later, no other packages and about 20 seconds. The last line has to be CONFIRMED.
 The program makes a list of all simple matroids with at most 7 points, computes E for the connected ones from the
 rules in exact fractions, and compares it with the bound. It also counts for every point the hyperplanes that
-miss it, for all matroids with at most 8 points, and tests the steps of the proof.
+miss it, for all connected matroids with at most 8 points, and tests the steps of the proof.
 
     python3 second_check.py
 
